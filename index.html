@@ -28,7 +28,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         ::selection { background: rgba(17,17,17,0.06); }
@@ -45,6 +45,22 @@
         @keyframes scrollPulse {
             0%, 100% { opacity: 0.08; transform: translateY(0); }
             50%      { opacity: 0.25; transform: translateY(5px); }
+        }
+        @keyframes marquee {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes lineGrow {
+            from { transform: scaleX(0); }
+            to   { transform: scaleX(1); }
+        }
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
 
         .rv { opacity: 0; animation: reveal 1.6s cubic-bezier(0.22,1,0.36,1) forwards; }
@@ -79,9 +95,157 @@
                         color 0.65s cubic-bezier(0.22,1,0.36,1);
         }
 
+        /* Scroll reveal */
+        .sr { opacity: 0; transform: translateY(28px); transition: opacity 1.2s cubic-bezier(0.22,1,0.36,1), transform 1.2s cubic-bezier(0.22,1,0.36,1); }
+        .sr.visible { opacity: 1; transform: translateY(0); }
+        .sr-d1 { transition-delay: 0.1s; }
+        .sr-d2 { transition-delay: 0.2s; }
+        .sr-d3 { transition-delay: 0.3s; }
+        .sr-d4 { transition-delay: 0.4s; }
+        .sr-d5 { transition-delay: 0.5s; }
+        .sr-d6 { transition-delay: 0.6s; }
+
+        /* Line reveal */
+        .line-reveal { transform-origin: left; transform: scaleX(0); transition: transform 1.4s cubic-bezier(0.22,1,0.36,1); }
+        .line-reveal.visible { transform: scaleX(1); }
+
+        /* Project card */
+        .project-card { position: relative; overflow: hidden; }
+        .project-card .proj-img {
+            transition: transform 1.2s cubic-bezier(0.22,1,0.36,1), filter 0.8s ease;
+        }
+        .project-card:hover .proj-img {
+            transform: scale(1.04);
+            filter: brightness(0.92);
+        }
+        .dark .project-card:hover .proj-img {
+            filter: brightness(0.78);
+        }
+        .project-card .proj-overlay {
+            opacity: 0;
+            transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1);
+        }
+        .project-card:hover .proj-overlay { opacity: 1; }
+        .project-card .proj-tag {
+            transform: translateY(8px);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.22,1,0.36,1);
+        }
+        .project-card:hover .proj-tag {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .project-card .proj-arrow {
+            transform: translate(-8px, 8px);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.22,1,0.36,1) 0.08s;
+        }
+        .project-card:hover .proj-arrow {
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+
+        /* Marquee */
+        .marquee-track {
+            display: flex;
+            animation: marquee 40s linear infinite;
+            width: max-content;
+        }
+        .marquee-track:hover { animation-play-state: paused; }
+
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.7s cubic-bezier(0.22,1,0.36,1);
+        }
+        .mobile-menu.open { transform: translateX(0); }
+        .mobile-menu-link {
+            opacity: 0; transform: translateX(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .mobile-menu.open .mobile-menu-link { opacity: 1; transform: translateX(0); }
+        .mobile-menu.open .mobile-menu-link:nth-child(1) { transition-delay: 0.15s; }
+        .mobile-menu.open .mobile-menu-link:nth-child(2) { transition-delay: 0.22s; }
+        .mobile-menu.open .mobile-menu-link:nth-child(3) { transition-delay: 0.29s; }
+        .mobile-menu.open .mobile-menu-link:nth-child(4) { transition-delay: 0.36s; }
+
+        /* Stat counter */
+        .stat-num { font-variant-numeric: tabular-nums; }
+
+        /* Testimonial */
+        .testimonial-slide {
+            transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
+        }
+
+        /* Input styles */
+        .form-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(17,17,17,0.08);
+            outline: none;
+            width: 100%;
+            padding: 1rem 0 0.75rem;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            color: inherit;
+            transition: border-color 0.5s ease;
+        }
+        .dark .form-input { border-color: rgba(232,229,224,0.08); }
+        .form-input:focus { border-color: rgba(17,17,17,0.35); }
+        .dark .form-input:focus { border-color: rgba(232,229,224,0.3); }
+        .form-input::placeholder { color: rgba(68,68,68,0.3); }
+        .dark .form-input::placeholder { color: rgba(136,133,128,0.35); }
+
+        /* Toast */
+        .toast {
+            position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(20px);
+            opacity: 0; pointer-events: none; z-index: 200;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+
+        /* Service item hover */
+        .service-item {
+            transition: padding-left 0.6s cubic-bezier(0.22,1,0.36,1);
+        }
+        .service-item:hover { padding-left: 1rem; }
+        .service-item .service-num {
+            transition: color 0.5s ease, opacity 0.5s ease;
+            opacity: 0.25;
+        }
+        .service-item:hover .service-num { opacity: 0.7; color: #111111; }
+        .dark .service-item:hover .service-num { color: #E8E5E0; }
+        .service-item .service-line {
+            transform-origin: left; transform: scaleX(0);
+            transition: transform 0.8s cubic-bezier(0.22,1,0.36,1);
+        }
+        .service-item:hover .service-line { transform: scaleX(1); }
+
+        /* Process step */
+        .process-step { position: relative; }
+        .process-step::before {
+            content: '';
+            position: absolute; left: 7px; top: 24px; bottom: -32px;
+            width: 1px;
+            background: rgba(17,17,17,0.06);
+        }
+        .dark .process-step::before { background: rgba(232,229,224,0.06); }
+        .process-step:last-child::before { display: none; }
+        .process-dot {
+            transition: background 0.5s ease, transform 0.5s ease;
+        }
+        .process-step:hover .process-dot {
+            background: #111111;
+            transform: scale(1.3);
+        }
+        .dark .process-step:hover .process-dot { background: #E8E5E0; }
+
         @media (prefers-reduced-motion: reduce) {
             .rv, .enso-in { animation: none; opacity: 1; }
             .scroll-anim { animation: none !important; opacity: 0.15; }
+            .sr { transition: none; opacity: 1; transform: none; }
+            .marquee-track { animation: none; }
+            .project-card .proj-img { transition: none; }
         }
 
         ::-webkit-scrollbar { width: 0; }
@@ -91,25 +255,39 @@
 
 <body class="bg-cream dark:bg-night text-ink dark:text-warm font-sans antialiased overflow-x-hidden">
 
-    <div class="relative min-h-screen">
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- MOBILE MENU                                -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[100] bg-cream dark:bg-night flex flex-col justify-between px-8 pt-20 pb-10">
+        <nav class="flex-1 flex flex-col justify-center gap-6">
+            <a href="#hero" class="mobile-menu-link font-serif text-[2.5rem] font-light tracking-[-0.02em] text-ink dark:text-warm hover:text-charcoal dark:hover:text-wgray transition-colors" onclick="closeMenu()">Home</a>
+            <a href="#projects" class="mobile-menu-link font-serif text-[2.5rem] font-light tracking-[-0.02em] text-ink dark:text-warm hover:text-charcoal dark:hover:text-wgray transition-colors" onclick="closeMenu()">Projects</a>
+            <a href="#studio" class="mobile-menu-link font-serif text-[2.5rem] font-light tracking-[-0.02em] text-ink dark:text-warm hover:text-charcoal dark:hover:text-wgray transition-colors" onclick="closeMenu()">Studio</a>
+            <a href="#contact" class="mobile-menu-link font-serif text-[2.5rem] font-light tracking-[-0.02em] text-ink dark:text-warm hover:text-charcoal dark:hover:text-wgray transition-colors" onclick="closeMenu()">Contact</a>
+        </nav>
+        <div class="flex items-center justify-between">
+            <span class="text-[11px] text-charcoal/30 dark:text-wgray/30 tracking-[0.1em] uppercase">© 2025 MervCode</span>
+            <button onclick="closeMenu()" class="text-[11px] text-charcoal/40 dark:text-wgray/40 tracking-[0.1em] uppercase" aria-label="Close menu">Close</button>
+        </div>
+    </div>
 
-        <!-- Paint Ensō Canvas -->
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- HERO SECTION                              -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="hero" class="relative min-h-screen">
         <canvas id="enso-canvas"
                 class="absolute z-0 pointer-events-none enso-in
-                       top-[5%]   right-[-6%]
-                       sm:top-[4%]  sm:right-[-5%]
+                       inset-0
+                       md:inset-auto
                        md:top-[8%]  md:right-[-1%]
                        lg:top-[3%]  lg:right-[5%]
                        xl:top-[1%]  xl:right-[10%]"
                 style="animation-delay:0.2s"
                 aria-hidden="true"></canvas>
 
-        <!-- Content -->
         <div class="relative z-10 flex flex-col min-h-screen">
-
-            <!-- Header -->
             <header class="flex items-center justify-between px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 pt-7 md:pt-10">
-                <a href="#"
+                <a href="#hero"
                    class="rv font-sans text-[14px] font-medium tracking-[-0.01em]"
                    style="animation-delay:0.6s"
                    aria-label="MervCode Home">
@@ -124,7 +302,7 @@
                         </ul>
                     </nav>
                     <button class="md:hidden text-[11px] text-charcoal/40 dark:text-wgray/40 tracking-[0.12em] uppercase"
-                            aria-label="Open menu">Menu</button>
+                            onclick="openMenu()" aria-label="Open menu">Menu</button>
                     <button id="theme-toggle"
                             class="relative w-8 h-8 flex items-center justify-center text-charcoal/35 dark:text-wgray/40 hover:text-ink dark:hover:text-warm transition-colors duration-500"
                             aria-label="Toggle dark mode">
@@ -144,7 +322,6 @@
                 </div>
             </header>
 
-            <!-- Hero -->
             <main class="flex-1 flex flex-col justify-end px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 pb-14 sm:pb-16 md:pb-24 lg:pb-28">
                 <div>
                     <h1 class="font-serif font-light text-[clamp(2.6rem,9.5vw,10.5rem)] leading-[0.92] tracking-[-0.035em]">
@@ -171,7 +348,6 @@
             </main>
         </div>
 
-        <!-- Scroll indicator -->
         <div class="absolute bottom-6 sm:bottom-7 left-1/2 -translate-x-1/2 z-10 rv" style="animation-delay:3.8s">
             <div class="w-px h-9 bg-ink/[0.035] dark:bg-warm/[0.035] relative overflow-hidden rounded-full">
                 <div class="scroll-anim absolute inset-x-0 top-0 h-2.5 bg-ink/[0.12] dark:bg-warm/[0.12] rounded-full"
@@ -180,11 +356,477 @@
         </div>
     </div>
 
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- CLIENT MARQUEE                             -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="py-10 sm:py-12 border-t border-b border-ink/[0.04] dark:border-warm/[0.04] overflow-hidden">
+        <div class="marquee-track" aria-label="Trusted by leading brands">
+            <div class="flex items-center gap-14 sm:gap-20 px-7 sm:px-10">
+                <span class="text-[12px] sm:text-[13px] font-sans font-medium text-charcoal/18 dark:text-wgray/18 tracking-[0.14em] uppercase whitespace-nowrap">Aesop</span>
+                <span class="text-charcoal/08 dark:text-wgray/08">·</span>
+                <span class="text-[12px] sm:text-[13px] font-sans font-medium text-charcoal/18 dark:text-wgray/18 tracking-[0.14em] uppercase whitespace-nowrap">Byredo</span>
+                <span class="text-charcoal/08 dark:text-wgray/08">·</span>
+                <span class="text-[12px] sm:text-[13px] font-sans font-medium text-charcoal/18 dark:text-wgray/18 tracking-[0.14em] uppercase whitespace-nowrap">Loewe</span>
+                <span class="text-charcoal/08 dark:text-wgray/08">·</span>
+                <span class="text-[12px] sm:text-[13px] font-sans font-medium text-charcoal/18 dark:text-wgray/18 tracking-[0.14em] uppercase whitespace-nowrap">Cos</span>
+                <span class="text-charcoal/08 dark:text-wgray/08">·</span>
+                <span class="text-[12px] sm:text-[13px] font-sans font-medium text-charcoal/18 dark:text-wgray/18 tracking-[0.14em] uppercase whitespace-nowrap">Ace & Tate</span>
+                <span class="text-charcoal/08 dark:text-wgray/08">·</span>
+                <span class="text-[12px] sm:text-[13px] font-sans font-medium text-charcoal/18 dark:text-wgray/18 tracking-[0.14em] uppercase whitespace-nowrap">Le Labo</span>
+                <span class="text-charcoal/08 dark:text-wgray/08">·</span>
+                <span class="text-[12px] sm:text-[13px] font-sans font-medium text-charcoal/18 dark:text-wgray/18 tracking-[0.14em] uppercase whitespace-nowrap">Maisons du Monde</span>
+                <span class="text-charcoal/08 dark:text-wgray/08">·</span>
+                <span class="text-[12px] sm:text-[13px] font-sans font-medium text-charcoal/18 dark:text-wgray/18 tracking-[0.14em] uppercase whitespace-nowrap">The Row</span>
+                <span class="text-charcoal/08 dark:text-wgray/08">·</span>
+            </div>
+            <div class="flex items-center gap-14 sm:gap-20 px-7 sm:px-10" aria-hidden="true">
+                <span class="text-[12px] sm:text-[13px] font-sans font-medium text-charcoal/18 dark:text-wgray/18 tracking-[0.14em] uppercase whitespace-nowrap">Aesop</span>
+                <span class="text-charcoal/08 dark:text-wgray/08">·</span>
+                <span class="text-[12px] sm:text-[13px] font-sans font-medium text-charcoal/18 dark:text-wgray/18 tracking-[0.14em] uppercase whitespace-nowrap">Byredo</span>
+                <span class="text-charcoal/08 dark:text-wgray/08">·</span>
+                <span class="text-[12px] sm:text-[13px] font-sans font-medium text-charcoal/18 dark:text-wgray/18 tracking-[0.14em] uppercase whitespace-nowrap">Loewe</span>
+                <span class="text-charcoal/08 dark:text-wgray/08">·</span>
+                <span class="text-[12px] sm:text-[13px] font-sans font-medium text-charcoal/18 dark:text-wgray/18 tracking-[0.14em] uppercase whitespace-nowrap">Cos</span>
+                <span class="text-charcoal/08 dark:text-wgray/08">·</span>
+                <span class="text-[12px] sm:text-[13px] font-sans font-medium text-charcoal/18 dark:text-wgray/18 tracking-[0.14em] uppercase whitespace-nowrap">Ace & Tate</span>
+                <span class="text-charcoal/08 dark:text-wgray/08">·</span>
+                <span class="text-[12px] sm:text-[13px] font-sans font-medium text-charcoal/18 dark:text-wgray/18 tracking-[0.14em] uppercase whitespace-nowrap">Le Labo</span>
+                <span class="text-charcoal/08 dark:text-wgray/08">·</span>
+                <span class="text-[12px] sm:text-[13px] font-sans font-medium text-charcoal/18 dark:text-wgray/18 tracking-[0.14em] uppercase whitespace-nowrap">Maisons du Monde</span>
+                <span class="text-charcoal/08 dark:text-wgray/08">·</span>
+                <span class="text-[12px] sm:text-[13px] font-sans font-medium text-charcoal/18 dark:text-wgray/18 tracking-[0.14em] uppercase whitespace-nowrap">The Row</span>
+                <span class="text-charcoal/08 dark:text-wgray/08">·</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PROJECTS SECTION                          -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="projects" class="px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 pt-28 sm:pt-32 md:pt-40 pb-20 sm:pb-24">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14 sm:mb-16 md:mb-20">
+            <div>
+                <span class="sr text-[10.5px] font-sans font-medium text-charcoal/30 dark:text-wgray/30 tracking-[0.16em] uppercase block mb-4">Selected Work</span>
+                <h2 class="sr sr-d1 font-serif font-light text-[clamp(2rem,5.5vw,5rem)] leading-[0.95] tracking-[-0.03em]">
+                    Projects
+                </h2>
+            </div>
+            <p class="sr sr-d2 font-sans text-[13px] sm:text-[14px] text-charcoal/35 dark:text-wgray/35 leading-[1.7] max-w-[280px]">
+                A curated selection of our most recent collaborations with brands who dare to be different.
+            </p>
+        </div>
+
+        <!-- Project Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 md:gap-8">
+            <!-- Project 1 - Large -->
+            <div class="sr sr-d1 project-card md:col-span-2 group cursor-pointer">
+                <div class="relative aspect-[16/9] sm:aspect-[2.2/1] bg-warm/40 dark:bg-warm/[0.04] overflow-hidden rounded-sm">
+                    <img src="https://picsum.photos/seed/mervcode-aesop/1400/640.jpg" alt="Aesop Digital Flagship" class="proj-img absolute inset-0 w-full h-full object-cover" loading="lazy">
+                    <div class="proj-overlay absolute inset-0 bg-ink/[0.03] dark:bg-warm/[0.03]"></div>
+                    <div class="proj-arrow absolute bottom-5 right-5 sm:bottom-7 sm:right-7 w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-ink/10 dark:border-warm/10 flex items-center justify-center">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-6">
+                    <div>
+                        <h3 class="font-serif font-light text-[1.5rem] sm:text-[1.75rem] tracking-[-0.02em]">Aesop Digital Flagship</h3>
+                        <p class="font-sans text-[13px] text-charcoal/35 dark:text-wgray/35 mt-1.5 max-w-[400px] leading-[1.65]">A fully immersive e-commerce experience that translates the brand's architectural retail language into the digital realm.</p>
+                    </div>
+                    <div class="proj-tag flex gap-3 shrink-0">
+                        <span class="text-[10px] font-sans font-medium text-charcoal/30 dark:text-wgray/30 tracking-[0.1em] uppercase border border-ink/[0.06] dark:border-warm/[0.06] px-3 py-1.5 rounded-full">E-Commerce</span>
+                        <span class="text-[10px] font-sans font-medium text-charcoal/30 dark:text-wgray/30 tracking-[0.1em] uppercase border border-ink/[0.06] dark:border-warm/[0.06] px-3 py-1.5 rounded-full">Branding</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="sr sr-d2 project-card group cursor-pointer">
+                <div class="relative aspect-[4/5] bg-warm/40 dark:bg-warm/[0.04] overflow-hidden rounded-sm">
+                    <img src="https://picsum.photos/seed/mervcode-loewe/700/875.jpg" alt="Loewe Craft Archive" class="proj-img absolute inset-0 w-full h-full object-cover" loading="lazy">
+                    <div class="proj-overlay absolute inset-0 bg-ink/[0.03] dark:bg-warm/[0.03]"></div>
+                    <div class="proj-arrow absolute bottom-5 right-5 w-10 h-10 rounded-full border border-ink/10 dark:border-warm/10 flex items-center justify-center">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-5 flex flex-col gap-2">
+                    <h3 class="font-serif font-light text-[1.35rem] sm:text-[1.5rem] tracking-[-0.02em]">Loewe Craft Archive</h3>
+                    <p class="font-sans text-[13px] text-charcoal/35 dark:text-wgray/35 leading-[1.65]">An editorial platform celebrating the intersection of contemporary craft and ancient technique.</p>
+                    <div class="proj-tag flex gap-2 mt-1">
+                        <span class="text-[10px] font-sans font-medium text-charcoal/30 dark:text-wgray/30 tracking-[0.1em] uppercase border border-ink/[0.06] dark:border-warm/[0.06] px-3 py-1.5 rounded-full">Editorial</span>
+                        <span class="text-[10px] font-sans font-medium text-charcoal/30 dark:text-wgray/30 tracking-[0.1em] uppercase border border-ink/[0.06] dark:border-warm/[0.06] px-3 py-1.5 rounded-full">Motion</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="sr sr-d3 project-card group cursor-pointer">
+                <div class="relative aspect-[4/5] bg-warm/40 dark:bg-warm/[0.04] overflow-hidden rounded-sm">
+                    <img src="https://picsum.photos/seed/mervcode-lelabo/700/875.jpg" alt="Le Labo Santal 33" class="proj-img absolute inset-0 w-full h-full object-cover" loading="lazy">
+                    <div class="proj-overlay absolute inset-0 bg-ink/[0.03] dark:bg-warm/[0.03]"></div>
+                    <div class="proj-arrow absolute bottom-5 right-5 w-10 h-10 rounded-full border border-ink/10 dark:border-warm/10 flex items-center justify-center">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-5 flex flex-col gap-2">
+                    <h3 class="font-serif font-light text-[1.35rem] sm:text-[1.5rem] tracking-[-0.02em]">Le Labo Santal 33</h3>
+                    <p class="font-sans text-[13px] text-charcoal/35 dark:text-wgray/35 leading-[1.65]">A sensorial web experience for the iconic fragrance, built around texture, warmth, and stillness.</p>
+                    <div class="proj-tag flex gap-2 mt-1">
+                        <span class="text-[10px] font-sans font-medium text-charcoal/30 dark:text-wgray/30 tracking-[0.1em] uppercase border border-ink/[0.06] dark:border-warm/[0.06] px-3 py-1.5 rounded-full">WebGL</span>
+                        <span class="text-[10px] font-sans font-medium text-charcoal/30 dark:text-wgray/30 tracking-[0.1em] uppercase border border-ink/[0.06] dark:border-warm/[0.06] px-3 py-1.5 rounded-full">Sound</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="sr sr-d4 project-card group cursor-pointer">
+                <div class="relative aspect-[16/10] bg-warm/40 dark:bg-warm/[0.04] overflow-hidden rounded-sm">
+                    <img src="https://picsum.photos/seed/mervcode-cos/900/560.jpg" alt="COS Reissue" class="proj-img absolute inset-0 w-full h-full object-cover" loading="lazy">
+                    <div class="proj-overlay absolute inset-0 bg-ink/[0.03] dark:bg-warm/[0.03]"></div>
+                    <div class="proj-arrow absolute bottom-5 right-5 w-10 h-10 rounded-full border border-ink/10 dark:border-warm/10 flex items-center justify-center">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-5 flex flex-col gap-2">
+                    <h3 class="font-serif font-light text-[1.35rem] sm:text-[1.5rem] tracking-[-0.02em]">COS Reissue</h3>
+                    <p class="font-sans text-[13px] text-charcoal/35 dark:text-wgray/35 leading-[1.65]">A resale platform that brings the same minimalist rigor to second-hand fashion.</p>
+                    <div class="proj-tag flex gap-2 mt-1">
+                        <span class="text-[10px] font-sans font-medium text-charcoal/30 dark:text-wgray/30 tracking-[0.1em] uppercase border border-ink/[0.06] dark:border-warm/[0.06] px-3 py-1.5 rounded-full">Product</span>
+                        <span class="text-[10px] font-sans font-medium text-charcoal/30 dark:text-wgray/30 tracking-[0.1em] uppercase border border-ink/[0.06] dark:border-warm/[0.06] px-3 py-1.5 rounded-full">UI/UX</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="sr sr-d5 project-card group cursor-pointer">
+                <div class="relative aspect-[16/10] bg-warm/40 dark:bg-warm/[0.04] overflow-hidden rounded-sm">
+                    <img src="https://picsum.photos/seed/mervcode-therow/900/560.jpg" alt="The Row Atelier" class="proj-img absolute inset-0 w-full h-full object-cover" loading="lazy">
+                    <div class="proj-overlay absolute inset-0 bg-ink/[0.03] dark:bg-warm/[0.03]"></div>
+                    <div class="proj-arrow absolute bottom-5 right-5 w-10 h-10 rounded-full border border-ink/10 dark:border-warm/10 flex items-center justify-center">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-5 flex flex-col gap-2">
+                    <h3 class="font-serif font-light text-[1.35rem] sm:text-[1.5rem] tracking-[-0.02em]">The Row Atelier</h3>
+                    <p class="font-sans text-[13px] text-charcoal/35 dark:text-wgray/35 leading-[1.65]">A private client portal with the quiet confidence the brand is known for.</p>
+                    <div class="proj-tag flex gap-2 mt-1">
+                        <span class="text-[10px] font-sans font-medium text-charcoal/30 dark:text-wgray/30 tracking-[0.1em] uppercase border border-ink/[0.06] dark:border-warm/[0.06] px-3 py-1.5 rounded-full">App</span>
+                        <span class="text-[10px] font-sans font-medium text-charcoal/30 dark:text-wgray/30 tracking-[0.1em] uppercase border border-ink/[0.06] dark:border-warm/[0.06] px-3 py-1.5 rounded-full">Strategy</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- STATS BAR                                 -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="border-y border-ink/[0.04] dark:border-warm/[0.04]">
+        <div class="px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 py-14 sm:py-16 md:py-20 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4">
+            <div class="sr text-center md:text-left">
+                <span class="stat-num font-serif font-light text-[clamp(2rem,4vw,3.2rem)] leading-none tracking-[-0.03em] block" data-target="87">0</span>
+                <span class="font-sans text-[10.5px] text-charcoal/30 dark:text-wgray/30 tracking-[0.12em] uppercase mt-2 block">Projects Delivered</span>
+            </div>
+            <div class="sr sr-d1 text-center md:text-left">
+                <span class="stat-num font-serif font-light text-[clamp(2rem,4vw,3.2rem)] leading-none tracking-[-0.03em] block" data-target="12">0</span>
+                <span class="font-sans text-[10.5px] text-charcoal/30 dark:text-wgray/30 tracking-[0.12em] uppercase mt-2 block">Design Awards</span>
+            </div>
+            <div class="sr sr-d2 text-center md:text-left">
+                <span class="stat-num font-serif font-light text-[clamp(2rem,4vw,3.2rem)] leading-none tracking-[-0.03em] block" data-target="6">0</span>
+                <span class="font-sans text-[10.5px] text-charcoal/30 dark:text-wgray/30 tracking-[0.12em] uppercase mt-2 block">Years of Craft</span>
+            </div>
+            <div class="sr sr-d3 text-center md:text-left">
+                <span class="stat-num font-serif font-light text-[clamp(2rem,4vw,3.2rem)] leading-none tracking-[-0.03em] block" data-target="34">0</span>
+                <span class="font-sans text-[10.5px] text-charcoal/30 dark:text-wgray/30 tracking-[0.12em] uppercase mt-2 block">Global Clients</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- STUDIO SECTION                            -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="studio" class="px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 pt-28 sm:pt-32 md:pt-40 pb-20 sm:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
+            <!-- Left: Philosophy -->
+            <div class="lg:col-span-5">
+                <span class="sr text-[10.5px] font-sans font-medium text-charcoal/30 dark:text-wgray/30 tracking-[0.16em] uppercase block mb-4">The Studio</span>
+                <h2 class="sr sr-d1 font-serif font-light text-[clamp(2rem,5.5vw,5rem)] leading-[0.95] tracking-[-0.03em]">
+                    Quiet<br>confidence
+                </h2>
+                <div class="sr sr-d2 w-12 h-px bg-ink/10 dark:bg-warm/10 mt-8 mb-8"></div>
+                <p class="sr sr-d2 font-sans text-[13.5px] sm:text-[14px] text-charcoal/40 dark:text-wgray/40 leading-[1.8] mb-6">
+                    MervCode is a small, intentional design studio based between Paris and Tokyo. We believe the best work emerges from restraint — from knowing what to leave out as much as what to put in.
+                </p>
+                <p class="sr sr-d3 font-sans text-[13.5px] sm:text-[14px] text-charcoal/40 dark:text-wgray/40 leading-[1.8]">
+                    Every project begins with listening. We immerse ourselves in your world before we touch a single pixel. The result is work that feels inevitable — as if it could never have been any other way.
+                </p>
+            </div>
+
+            <!-- Right: Services + Process -->
+            <div class="lg:col-span-6 lg:col-start-7">
+                <!-- Services -->
+                <div class="mb-14 sm:mb-16">
+                    <span class="sr text-[10.5px] font-sans font-medium text-charcoal/30 dark:text-wgray/30 tracking-[0.16em] uppercase block mb-7">Capabilities</span>
+                    <div class="space-y-0">
+                        <div class="sr sr-d1 service-item flex items-baseline gap-4 sm:gap-6 py-4 border-b border-ink/[0.04] dark:border-warm/[0.04] cursor-default">
+                            <span class="service-num font-sans text-[11px] text-charcoal/25 dark:text-wgray/25 tracking-[0.08em]">01</span>
+                            <span class="font-sans text-[14px] sm:text-[15px] font-light tracking-[-0.01em] flex-1">Brand Identity & Strategy</span>
+                            <div class="service-line w-full max-w-[80px] h-px bg-ink/15 dark:bg-warm/15"></div>
+                        </div>
+                        <div class="sr sr-d2 service-item flex items-baseline gap-4 sm:gap-6 py-4 border-b border-ink/[0.04] dark:border-warm/[0.04] cursor-default">
+                            <span class="service-num font-sans text-[11px] text-charcoal/25 dark:text-wgray/25 tracking-[0.08em]">02</span>
+                            <span class="font-sans text-[14px] sm:text-[15px] font-light tracking-[-0.01em] flex-1">Digital Product Design</span>
+                            <div class="service-line w-full max-w-[80px] h-px bg-ink/15 dark:bg-warm/15"></div>
+                        </div>
+                        <div class="sr sr-d3 service-item flex items-baseline gap-4 sm:gap-6 py-4 border-b border-ink/[0.04] dark:border-warm/[0.04] cursor-default">
+                            <span class="service-num font-sans text-[11px] text-charcoal/25 dark:text-wgray/25 tracking-[0.08em]">03</span>
+                            <span class="font-sans text-[14px] sm:text-[15px] font-light tracking-[-0.01em] flex-1">Creative Development & Motion</span>
+                            <div class="service-line w-full max-w-[80px] h-px bg-ink/15 dark:bg-warm/15"></div>
+                        </div>
+                        <div class="sr sr-d4 service-item flex items-baseline gap-4 sm:gap-6 py-4 border-b border-ink/[0.04] dark:border-warm/[0.04] cursor-default">
+                            <span class="service-num font-sans text-[11px] text-charcoal/25 dark:text-wgray/25 tracking-[0.08em]">04</span>
+                            <span class="font-sans text-[14px] sm:text-[15px] font-light tracking-[-0.01em] flex-1">Art Direction & Photography</span>
+                            <div class="service-line w-full max-w-[80px] h-px bg-ink/15 dark:bg-warm/15"></div>
+                        </div>
+                        <div class="sr sr-d5 service-item flex items-baseline gap-4 sm:gap-6 py-4 cursor-default">
+                            <span class="service-num font-sans text-[11px] text-charcoal/25 dark:text-wgray/25 tracking-[0.08em]">05</span>
+                            <span class="font-sans text-[14px] sm:text-[15px] font-light tracking-[-0.01em] flex-1">Web & E-Commerce</span>
+                            <div class="service-line w-full max-w-[80px] h-px bg-ink/15 dark:bg-warm/15"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Process -->
+                <div>
+                    <span class="sr text-[10.5px] font-sans font-medium text-charcoal/30 dark:text-wgray/30 tracking-[0.16em] uppercase block mb-7">Process</span>
+                    <div class="space-y-8">
+                        <div class="sr sr-d1 process-step flex gap-4 sm:gap-5">
+                            <div class="flex flex-col items-center">
+                                <div class="process-dot w-[15px] h-[15px] rounded-full border border-ink/10 dark:border-warm/10 bg-ink/[0.03] dark:bg-warm/[0.03]"></div>
+                            </div>
+                            <div>
+                                <h4 class="font-sans text-[13px] font-medium tracking-[-0.01em] mb-1">Listen</h4>
+                                <p class="font-sans text-[12.5px] text-charcoal/35 dark:text-wgray/35 leading-[1.7]">Deep immersion into your brand, audience, and ambitions. No assumptions.</p>
+                            </div>
+                        </div>
+                        <div class="sr sr-d2 process-step flex gap-4 sm:gap-5">
+                            <div class="flex flex-col items-center">
+                                <div class="process-dot w-[15px] h-[15px] rounded-full border border-ink/10 dark:border-warm/10 bg-ink/[0.03] dark:bg-warm/[0.03]"></div>
+                            </div>
+                            <div>
+                                <h4 class="font-sans text-[13px] font-medium tracking-[-0.01em] mb-1">Distill</h4>
+                                <p class="font-sans text-[12.5px] text-charcoal/35 dark:text-wgray/35 leading-[1.7]">Find the essential truth. Strip away everything that doesn't serve the core idea.</p>
+                            </div>
+                        </div>
+                        <div class="sr sr-d3 process-step flex gap-4 sm:gap-5">
+                            <div class="flex flex-col items-center">
+                                <div class="process-dot w-[15px] h-[15px] rounded-full border border-ink/10 dark:border-warm/10 bg-ink/[0.03] dark:bg-warm/[0.03]"></div>
+                            </div>
+                            <div>
+                                <h4 class="font-sans text-[13px] font-medium tracking-[-0.01em] mb-1">Shape</h4>
+                                <p class="font-sans text-[12.5px] text-charcoal/35 dark:text-wgray/35 leading-[1.7]">Design with intention. Every decision carries weight and meaning.</p>
+                            </div>
+                        </div>
+                        <div class="sr sr-d4 process-step flex gap-4 sm:gap-5">
+                            <div class="flex flex-col items-center">
+                                <div class="process-dot w-[15px] h-[15px] rounded-full border border-ink/10 dark:border-warm/10 bg-ink/[0.03] dark:bg-warm/[0.03]"></div>
+                            </div>
+                            <div>
+                                <h4 class="font-sans text-[13px] font-medium tracking-[-0.01em] mb-1">Refine</h4>
+                                <p class="font-sans text-[12.5px] text-charcoal/35 dark:text-wgray/35 leading-[1.7]">Obsess over details. Test, tune, and polish until it feels effortless.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- TESTIMONIALS SECTION                       -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="border-y border-ink/[0.04] dark:border-warm/[0.04] bg-ink/[0.015] dark:bg-warm/[0.015]">
+        <div class="px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 py-20 sm:py-24 md:py-28">
+            <span class="sr text-[10.5px] font-sans font-medium text-charcoal/30 dark:text-wgray/30 tracking-[0.16em] uppercase block mb-12 sm:mb-16 text-center">Kind Words</span>
+            <div id="testimonial-container" class="max-w-2xl mx-auto text-center min-h-[200px] relative">
+                <!-- Testimonials rendered by JS -->
+            </div>
+            <div class="flex justify-center gap-3 mt-10 sm:mt-12" id="testimonial-dots"></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PHILOSOPHY QUOTE                          -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 py-28 sm:py-32 md:py-40">
+        <div class="sr max-w-3xl mx-auto text-center">
+            <svg class="mx-auto mb-8 text-ink/[0.06] dark:text-warm/[0.06]" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z"/>
+            </svg>
+            <blockquote class="font-serif font-light text-[clamp(1.5rem,3.5vw,2.8rem)] leading-[1.2] tracking-[-0.025em]">
+                The details are not the details.<br class="hidden sm:block"> They make the design.
+            </blockquote>
+            <cite class="block mt-8 font-sans text-[11px] text-charcoal/30 dark:text-wgray/30 tracking-[0.12em] uppercase not-italic">Charles Eames</cite>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- CONTACT SECTION                           -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="contact" class="border-t border-ink/[0.04] dark:border-warm/[0.04]">
+        <div class="px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 pt-28 sm:pt-32 md:pt-40 pb-20 sm:pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8">
+                <!-- Left -->
+                <div class="lg:col-span-5">
+                    <span class="sr text-[10.5px] font-sans font-medium text-charcoal/30 dark:text-wgray/30 tracking-[0.16em] uppercase block mb-4">Get in Touch</span>
+                    <h2 class="sr sr-d1 font-serif font-light text-[clamp(2rem,5.5vw,5rem)] leading-[0.95] tracking-[-0.03em]">
+                        Let's begin
+                    </h2>
+                    <div class="sr sr-d2 w-12 h-px bg-ink/10 dark:bg-warm/10 mt-8 mb-8"></div>
+                    <p class="sr sr-d2 font-sans text-[13.5px] sm:text-[14px] text-charcoal/40 dark:text-wgray/40 leading-[1.8] mb-10">
+                        We take on a limited number of projects each year to ensure every collaboration gets our full attention. If you have something meaningful in mind, we'd love to hear about it.
+                    </p>
+                    <div class="sr sr-d3 space-y-4">
+                        <div>
+                            <span class="font-sans text-[10px] text-charcoal/25 dark:text-wgray/25 tracking-[0.12em] uppercase block mb-1">Email</span>
+                            <a href="mailto:hello@mervcode.com" class="font-sans text-[14px] text-charcoal/50 dark:text-wgray/50 hover:text-ink dark:hover:text-warm transition-colors duration-500">hello@mervcode.com</a>
+                        </div>
+                        <div>
+                            <span class="font-sans text-[10px] text-charcoal/25 dark:text-wgray/25 tracking-[0.12em] uppercase block mb-1">Locations</span>
+                            <span class="font-sans text-[14px] text-charcoal/50 dark:text-wgray/50">Paris · Tokyo</span>
+                        </div>
+                        <div>
+                            <span class="font-sans text-[10px] text-charcoal/25 dark:text-wgray/25 tracking-[0.12em] uppercase block mb-1">Social</span>
+                            <div class="flex gap-5">
+                                <a href="#" class="font-sans text-[13px] text-charcoal/40 dark:text-wgray/40 hover:text-ink dark:hover:text-warm transition-colors duration-500">Instagram</a>
+                                <a href="#" class="font-sans text-[13px] text-charcoal/40 dark:text-wgray/40 hover:text-ink dark:hover:text-warm transition-colors duration-500">Dribbble</a>
+                                <a href="#" class="font-sans text-[13px] text-charcoal/40 dark:text-wgray/40 hover:text-ink dark:hover:text-warm transition-colors duration-500">LinkedIn</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Form -->
+                <div class="lg:col-span-6 lg:col-start-7">
+                    <form id="contact-form" class="sr sr-d2 space-y-8" onsubmit="handleSubmit(event)">
+                        <div>
+                            <label for="name" class="font-sans text-[10px] text-charcoal/30 dark:text-wgray/30 tracking-[0.12em] uppercase block mb-1">Name</label>
+                            <input type="text" id="name" name="name" required class="form-input" placeholder="Your full name" autocomplete="name">
+                        </div>
+                        <div>
+                            <label for="email" class="font-sans text-[10px] text-charcoal/30 dark:text-wgray/30 tracking-[0.12em] uppercase block mb-1">Email</label>
+                            <input type="email" id="email" name="email" required class="form-input" placeholder="you@company.com" autocomplete="email">
+                        </div>
+                        <div>
+                            <label for="project" class="font-sans text-[10px] text-charcoal/30 dark:text-wgray/30 tracking-[0.12em] uppercase block mb-1">Project Type</label>
+                            <select id="project" name="project" required class="form-input cursor-pointer" style="appearance:none; background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22rgba(68,68,68,0.3)%22 stroke-width=%221.5%22 stroke-linecap=%22round%22><path d=%22M6 9l6 6 6-6%22/></svg>'); background-repeat: no-repeat; background-position: right 0 center;">
+                                <option value="" disabled selected style="color:rgba(68,68,68,0.3)">Select a type</option>
+                                <option value="brand">Brand Identity</option>
+                                <option value="product">Digital Product</option>
+                                <option value="web">Web / E-Commerce</option>
+                                <option value="motion">Motion & Creative Dev</option>
+                                <option value="other">Something Else</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="budget" class="font-sans text-[10px] text-charcoal/30 dark:text-wgray/30 tracking-[0.12em] uppercase block mb-1">Budget Range</label>
+                            <select id="budget" name="budget" class="form-input cursor-pointer" style="appearance:none; background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22rgba(68,68,68,0.3)%22 stroke-width=%221.5%22 stroke-linecap=%22round%22><path d=%22M6 9l6 6 6-6%22/></svg>'); background-repeat: no-repeat; background-position: right 0 center;">
+                                <option value="" disabled selected style="color:rgba(68,68,68,0.3)">Select a range</option>
+                                <option value="10-25k">€10k – €25k</option>
+                                <option value="25-50k">€25k – €50k</option>
+                                <option value="50-100k">€50k – €100k</option>
+                                <option value="100k+">€100k+</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="font-sans text-[10px] text-charcoal/30 dark:text-wgray/30 tracking-[0.12em] uppercase block mb-1">Tell Us More</label>
+                            <textarea id="message" name="message" rows="4" required class="form-input resize-none" placeholder="A brief description of your project, timeline, and goals..."></textarea>
+                        </div>
+                        <button type="submit" id="submit-btn"
+                                class="group relative inline-flex items-center gap-3 font-sans text-[11px] font-medium text-charcoal/50 dark:text-wgray/50 tracking-[0.1em] uppercase pt-2 transition-colors duration-500 hover:text-ink dark:hover:text-warm">
+                            <span>Send Inquiry</span>
+                            <svg class="w-4 h-4 transition-transform duration-700 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>
+                            </svg>
+                            <span class="absolute bottom-0 left-0 w-0 h-px bg-ink/20 dark:bg-warm/20 transition-all duration-700 ease-out group-hover:w-full"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- FOOTER                                     -->
+    <!-- ═══════════════════════════════════════════ -->
+    <footer class="border-t border-ink/[0.04] dark:border-warm/[0.04]">
+        <div class="px-5 sm:px-6 md:px-12 lg:px-16 xl:px-24 py-8 sm:py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-6 sm:gap-8">
+                <span class="font-sans text-[13px] text-charcoal/25 dark:text-wgray/25">© 2025 MervCode</span>
+                <a href="#" class="font-sans text-[11px] text-charcoal/25 dark:text-wgray/25 hover:text-ink dark:hover:text-warm transition-colors duration-500 tracking-[0.06em]">Privacy</a>
+                <a href="#" class="font-sans text-[11px] text-charcoal/25 dark:text-wgray/25 hover:text-ink dark:hover:text-warm transition-colors duration-500 tracking-[0.06em]">Terms</a>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="#" class="text-charcoal/20 dark:text-wgray/20 hover:text-ink dark:hover:text-warm transition-colors duration-500" aria-label="Instagram">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
+                    </svg>
+                </a>
+                <a href="#" class="text-charcoal/20 dark:text-wgray/20 hover:text-ink dark:hover:text-warm transition-colors duration-500" aria-label="Dribbble">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94"/><path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32"/><path d="M8.56 2.75c4.37 6 6.02 9.42 8.69 18.5"/>
+                    </svg>
+                </a>
+                <a href="#" class="text-charcoal/20 dark:text-wgray/20 hover:text-ink dark:hover:text-warm transition-colors duration-500" aria-label="LinkedIn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+                    </svg>
+                </a>
+                <a href="#" class="text-charcoal/20 dark:text-wgray/20 hover:text-ink dark:hover:text-warm transition-colors duration-500" aria-label="Twitter/X">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- TOAST                                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="toast" class="toast">
+        <div class="bg-ink dark:bg-warm text-warm dark:text-ink font-sans text-[13px] px-6 py-3.5 rounded-sm shadow-lg">
+            Thank you — we'll be in touch soon.
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SCRIPTS                                    -->
+    <!-- ═══════════════════════════════════════════ -->
     <script>
     (function () {
         'use strict';
 
-        /* ── Theme Toggle ────────────────────────── */
+        /* ── Mobile Menu ───────────────────────── */
+        window.openMenu = function () {
+            document.getElementById('mobile-menu').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        };
+        window.closeMenu = function () {
+            document.getElementById('mobile-menu').classList.remove('open');
+            document.body.style.overflow = '';
+        };
+
+        /* ── Theme Toggle ──────────────────────── */
         var toggle = document.getElementById('theme-toggle');
         var html   = document.documentElement;
         if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -192,50 +834,44 @@
         }
         toggle.addEventListener('click', function () { html.classList.toggle('dark'); });
 
-        /* ── Reduced Motion ──────────────────────── */
+        /* ── Reduced Motion ────────────────────── */
         var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        /* ── Smooth Color Interpolation ──────────── */
+        /* ── Smooth Color Interpolation ────────── */
         var cR = 68, cG = 68, cB = 68;
         var tR = 68, tG = 68, tB = 68;
 
-        /* ── Canvas ──────────────────────────────── */
+        /* ── Canvas ────────────────────────────── */
         var canvas = document.getElementById('enso-canvas');
         var ctx    = canvas.getContext('2d');
         var animId = null;
         var rings  = [];
+        var cW = 0, cH = 0, cX = 0, cY = 0;
+        var isMobile = false;
 
-        /* ── Responsive Scaling ──────────────────── */
         function getScale() {
             var w = window.innerWidth;
-            if (w < 640)  return 0.38;
-            if (w < 768)  return 0.49;
+            if (isMobile) return (w * 0.82) / (195 * 2);
             if (w < 1024) return 0.66;
             if (w < 1280) return 0.82;
             return 1.0;
         }
-        function getCanvasSize() {
+
+        function getCanvasDims() {
             var w = window.innerWidth;
-            if (w < 640)  return 280;
-            if (w < 768)  return 360;
-            if (w < 1024) return 490;
-            if (w < 1280) return 620;
-            return 750;
+            isMobile = w < 768;
+            if (isMobile) return { width: w, height: window.innerHeight };
+            if (w < 1024) return { width: 490, height: 490 };
+            if (w < 1280) return { width: 620, height: 620 };
+            return { width: 750, height: 750 };
         }
 
-        /* ── Ring Definitions (scale 1.0 baseline) ── */
         var baseRings = [
-            /* Main stroke — thick, rich, full paint treatment */
             { r: 195, arc: 0.86, gap: -1.40, mw: 4.2, seg: 260, a: 0.24, dry: false, spd:  0.00015, hasWash: true,  splatters: 10, drips: 3, hasBristle: true  },
-            /* Secondary — dry brush, wash */
             { r: 140, arc: 0.79, gap:  0.55, mw: 3.0, seg: 220, a: 0.16, dry: true,  spd: -0.00011, hasWash: true,  splatters: 5,  drips: 1, hasBristle: false },
-            /* Tertiary — fluid, moderate */
             { r: 100, arc: 0.73, gap:  1.90, mw: 2.2, seg: 180, a: 0.10, dry: false, spd:  0.00021, hasWash: false, splatters: 3,  drips: 0, hasBristle: false },
-            /* Background — dry, thin */
             { r: 72,  arc: 0.82, gap: -0.25, mw: 1.4, seg: 150, a: 0.06, dry: true,  spd: -0.00017, hasWash: false, splatters: 0,  drips: 0, hasBristle: false },
-            /* Whisper 1 */
             { r: 50,  arc: 0.68, gap:  1.10, mw: 0.9, seg: 120, a: 0.038,dry: true,  spd:  0.00025, hasWash: false, splatters: 0,  drips: 0, hasBristle: false },
-            /* Whisper 2 */
             { r: 33,  arc: 0.75, gap:  2.70, mw: 0.55,seg: 90,  a: 0.022,dry: true,  spd: -0.00022, hasWash: false, splatters: 0,  drips: 0, hasBristle: false }
         ];
 
@@ -245,8 +881,9 @@
                 return {
                     r: r.r * s, arc: r.arc, gap: r.gap,
                     mw: r.mw * s,
-                    seg: Math.max(40, Math.round(r.seg * s)),
-                    a: r.a, dry: r.dry, spd: r.spd,
+                    seg: Math.max(40, Math.round(r.seg * (isMobile ? Math.max(0.55, s) : s))),
+                    a: isMobile ? r.a * 1.15 : r.a,
+                    dry: r.dry, spd: r.spd,
                     hasWash: r.hasWash,
                     splatters: Math.max(0, Math.round(r.splatters * s)),
                     drips: Math.max(0, Math.round(r.drips * s)),
@@ -255,86 +892,47 @@
             });
         }
 
-        /* ── Build Ring Geometry ─────────────────── */
         function buildEnsō(def) {
             var pts = [];
             var arcLen = Math.PI * 2 * def.arc;
             var sc = getScale();
-
             for (var i = 0; i <= def.seg; i++) {
                 var t = i / def.seg;
                 var angle = def.gap + t * arcLen;
                 var r = def.r;
-
-                /* Organic radius wobble */
                 if (def.dry) {
-                    r += Math.sin(t * 4.1 + 3.2) * 3.2 * sc
-                       + Math.cos(t * 9.3 + 1.8) * 2.2 * sc
-                       + Math.sin(t * 14.7 + 0.5) * 1.2 * sc
-                       + Math.cos(t * 6.9 + 4.1) * 0.8 * sc;
+                    r += Math.sin(t * 4.1 + 3.2) * 3.2 * sc + Math.cos(t * 9.3 + 1.8) * 2.2 * sc + Math.sin(t * 14.7 + 0.5) * 1.2 * sc + Math.cos(t * 6.9 + 4.1) * 0.8 * sc;
                 } else {
-                    r += Math.sin(t * 5.3 + 1.7) * 2.8 * sc
-                       + Math.cos(t * 8.7 + 0.3) * 1.8 * sc
-                       + Math.sin(t * 13.1 + 2.1) * 0.8 * sc
-                       + Math.cos(t * 3.1 + 4.5) * 0.5 * sc;
+                    r += Math.sin(t * 5.3 + 1.7) * 2.8 * sc + Math.cos(t * 8.7 + 0.3) * 1.8 * sc + Math.sin(t * 13.1 + 2.1) * 0.8 * sc + Math.cos(t * 3.1 + 4.5) * 0.5 * sc;
                 }
-
-                /* Pressure: brush lands → full pressure → lifts off */
                 var pressure;
-                if (t < 0.12)      pressure = t / 0.12;
+                if (t < 0.12) pressure = t / 0.12;
                 else if (t < 0.72) pressure = 1.0;
-                else               pressure = 1.0 - (t - 0.72) / 0.28;
+                else pressure = 1.0 - (t - 0.72) / 0.28;
                 pressure = Math.max(0, pressure);
                 pressure = pressure * pressure * (3 - 2 * pressure);
-
-                /* Ink density — slow undulation */
                 var inkDensity = 0.65 + 0.35 * Math.sin(t * 2.3 + def.gap * 0.5);
-
-                /* Ink loading — rich at start, depletes gradually */
                 var inkLoad = 1.0 - t * 0.25;
-
-                /* Stroke width from pressure */
                 var width = 0.25 + pressure * def.mw;
-
-                /* Dry brush: intermittent breaks */
                 if (def.dry) {
                     var df = 0.2 + 0.8 * Math.abs(Math.sin(t * 11.2 + 0.7));
                     df *= 0.3 + 0.7 * Math.abs(Math.cos(t * 7.3 + 2.1));
                     width *= df;
                 }
-
-                /* Tail — last 10% fans out as brush lifts */
                 if (t > 0.90) width *= 1.0 + ((t - 0.90) / 0.10) * 0.7;
-
-                /* Tail scatter — last 5% radius wobbles wildly */
                 var tailScatter = 0;
                 if (t > 0.95) tailScatter = ((t - 0.95) / 0.05) * 3 * sc * Math.sin(i * 7.3);
-
-                /* Edge fade */
                 var fade = Math.min(1, t * 18) * Math.min(1, (1 - t) * 18);
-
-                /* Color temperature shift along stroke */
                 var tempShift = Math.sin(t * 4.7 + def.gap) * 4;
-
-                /* Bristle offsets — two independent patterns */
                 var brA = 0, brB = 0;
                 if (def.hasBristle) {
                     brA = Math.sin(t * 17.3 + 0.5) * 1.6 * sc;
                     brB = Math.cos(t * 13.7 + 2.3) * 1.3 * sc;
-                    /* Occasional "catch" — bristle snags on paper */
                     if (Math.floor(i / 8) % 5 === 0) brA += 2.5 * sc;
                     if (Math.floor(i / 11) % 7 === 0) brB -= 2.0 * sc;
                 }
-
-                pts.push({
-                    angle: angle, r: r + tailScatter, w: width,
-                    fade: fade, ink: inkDensity, load: inkLoad,
-                    pressure: pressure, temp: tempShift,
-                    brA: brA, brB: brB
-                });
+                pts.push({ angle: angle, r: r + tailScatter, w: width, fade: fade, ink: inkDensity, load: inkLoad, pressure: pressure, temp: tempShift, brA: brA, brB: brB });
             }
-
-            /* Pre-compute splatters near the stroke */
             var splatters = [];
             for (var s = 0; s < def.splatters; s++) {
                 var st = 0.05 + Math.random() * 0.85;
@@ -342,71 +940,43 @@
                 var p = pts[idx];
                 var scatter = (4 + Math.random() * 14) * sc;
                 var sAng = Math.random() * Math.PI * 2;
-                splatters.push({
-                    angle: p.angle + Math.cos(sAng) * scatter / Math.max(1, def.r),
-                    r: p.r + Math.sin(sAng) * scatter,
-                    size: 0.15 + Math.random() * def.mw * 0.4,
-                    alpha: (0.015 + Math.random() * 0.055) * (def.a / 0.2)
-                });
+                splatters.push({ angle: p.angle + Math.cos(sAng) * scatter / Math.max(1, def.r), r: p.r + Math.sin(sAng) * scatter, size: 0.15 + Math.random() * def.mw * 0.4, alpha: (0.015 + Math.random() * 0.055) * (def.a / 0.2) });
             }
-
-            /* Pre-compute ink drips (fall downward — gravity) */
             var drips = [];
             for (var d = 0; d < def.drips; d++) {
                 var dt = 0.1 + Math.random() * 0.7;
                 var didx = Math.min(Math.round(dt * def.seg), pts.length - 1);
                 var dp = pts[didx];
-                drips.push({
-                    angle: dp.angle, r: dp.r,
-                    length: (4 + Math.random() * 10) * sc,
-                    width: 0.2 + Math.random() * 0.7,
-                    alpha: (0.02 + Math.random() * 0.04) * (def.a / 0.2)
-                });
+                drips.push({ angle: dp.angle, r: dp.r, length: (4 + Math.random() * 10) * sc, width: 0.2 + Math.random() * 0.7, alpha: (0.02 + Math.random() * 0.04) * (def.a / 0.2) });
             }
-
             return { pts: pts, splatters: splatters, drips: drips };
         }
 
-        /* ── Build All Rings ─────────────────────── */
         function buildAll() {
             var defs = getScaledDefs();
             rings = [];
             for (var i = 0; i < defs.length; i++) {
-                rings.push({
-                    data: buildEnsō(defs[i]),
-                    alpha: defs[i].a,
-                    rot: Math.random() * Math.PI * 2,
-                    speed: reducedMotion ? 0 : defs[i].spd,
-                    breathOff: i * 1.3,
-                    hasWash: defs[i].hasWash,
-                    hasBristle: defs[i].hasBristle
-                });
+                rings.push({ data: buildEnsō(defs[i]), alpha: defs[i].a, rot: Math.random() * Math.PI * 2, speed: reducedMotion ? 0 : defs[i].spd, breathOff: i * 1.3, hasWash: defs[i].hasWash, hasBristle: defs[i].hasBristle });
             }
         }
 
-        /* ── Paint a Single Ring ─────────────────── */
         function paintRing(ring, time) {
-            var size = getCanvasSize();
-            var cx = size * 0.5, cy = size * 0.5;
             var pts = ring.data.pts;
             var ba = ring.alpha;
             var rot = ring.rot;
             var breath = reducedMotion ? 0 : Math.sin(time * 0.00030 + ring.breathOff) * 1.8;
             var ri = Math.round(cR), gi = Math.round(cG), bi = Math.round(cB);
             var i, p1, p2, a1, a2, r1, r2, x1, y1, x2, y2, f, ink, ld, al, w;
-
-            /* ── Layer 1: Ink Wash (bleeding) ── */
             if (ring.hasWash) {
                 for (i = 0; i < pts.length - 1; i++) {
                     p1 = pts[i]; p2 = pts[i + 1];
                     a1 = p1.angle + rot; a2 = p2.angle + rot;
-                    /* Extra wobble for soft, irregular wash edges */
                     var wt1 = Math.sin(i * 0.05 + 2.5) * 3 * getScale();
                     var wt2 = Math.sin((i + 1) * 0.05 + 2.5) * 3 * getScale();
                     r1 = p1.r + breath + 2 * getScale() + wt1;
                     r2 = p2.r + breath + 2 * getScale() + wt2;
-                    x1 = cx + Math.cos(a1) * r1; y1 = cy + Math.sin(a1) * r1;
-                    x2 = cx + Math.cos(a2) * r2; y2 = cy + Math.sin(a2) * r2;
+                    x1 = cX + Math.cos(a1) * r1; y1 = cY + Math.sin(a1) * r1;
+                    x2 = cX + Math.cos(a2) * r2; y2 = cY + Math.sin(a2) * r2;
                     f = (p1.fade + p2.fade) * 0.5;
                     ink = (p1.ink + p2.ink) * 0.5;
                     ld = (p1.load + p2.load) * 0.5;
@@ -419,21 +989,18 @@
                     }
                 }
             }
-
-            /* ── Layer 2: Main Brush Stroke ── */
             for (i = 0; i < pts.length - 1; i++) {
                 p1 = pts[i]; p2 = pts[i + 1];
                 a1 = p1.angle + rot; a2 = p2.angle + rot;
                 r1 = p1.r + breath; r2 = p2.r + breath;
-                x1 = cx + Math.cos(a1) * r1; y1 = cy + Math.sin(a1) * r1;
-                x2 = cx + Math.cos(a2) * r2; y2 = cy + Math.sin(a2) * r2;
+                x1 = cX + Math.cos(a1) * r1; y1 = cY + Math.sin(a1) * r1;
+                x2 = cX + Math.cos(a2) * r2; y2 = cY + Math.sin(a2) * r2;
                 f = (p1.fade + p2.fade) * 0.5;
                 ink = (p1.ink + p2.ink) * 0.5;
                 ld = (p1.load + p2.load) * 0.5;
                 var temp = (p1.temp + p2.temp) * 0.5;
                 al = f * ba * ink * ld;
                 w = (p1.w + p2.w) * 0.5;
-                /* Subtle warm/cool shift */
                 var cr = Math.max(0, Math.min(255, ri + Math.round(temp)));
                 var cg = Math.max(0, Math.min(255, gi + Math.round(temp * 0.4)));
                 var cb = Math.max(0, Math.min(255, bi - Math.round(temp * 0.3)));
@@ -443,27 +1010,21 @@
                     ctx.lineWidth = Math.max(0.08, w); ctx.lineCap = 'round'; ctx.stroke();
                 }
             }
-
-            /* ── Layer 3: Bristle Texture Lines ── */
             if (ring.hasBristle) {
-                var bristles = [
-                    { key: 'brA', aMul: 0.32, wMul: 0.18 },
-                    { key: 'brB', aMul: 0.25, wMul: 0.14 }
-                ];
+                var bristles = [{ key: 'brA', aMul: 0.32, wMul: 0.18 }, { key: 'brB', aMul: 0.25, wMul: 0.14 }];
                 for (var b = 0; b < bristles.length; b++) {
                     var br = bristles[b];
                     for (i = 0; i < pts.length - 1; i++) {
                         p1 = pts[i]; p2 = pts[i + 1];
                         a1 = p1.angle + rot; a2 = p2.angle + rot;
-                        /* Offset perpendicular to stroke */
                         var perp1 = a1 + Math.PI * 0.5;
                         var perp2 = a2 + Math.PI * 0.5;
                         var off1 = p1[br.key], off2 = p2[br.key];
                         r1 = p1.r + breath; r2 = p2.r + breath;
-                        x1 = cx + Math.cos(a1) * r1 + Math.cos(perp1) * off1;
-                        y1 = cy + Math.sin(a1) * r1 + Math.sin(perp1) * off1;
-                        x2 = cx + Math.cos(a2) * r2 + Math.cos(perp2) * off2;
-                        y2 = cy + Math.sin(a2) * r2 + Math.sin(perp2) * off2;
+                        x1 = cX + Math.cos(a1) * r1 + Math.cos(perp1) * off1;
+                        y1 = cY + Math.sin(a1) * r1 + Math.sin(perp1) * off1;
+                        x2 = cX + Math.cos(a2) * r2 + Math.cos(perp2) * off2;
+                        y2 = cY + Math.sin(a2) * r2 + Math.sin(perp2) * off2;
                         f = (p1.fade + p2.fade) * 0.5;
                         var pr = (p1.pressure + p2.pressure) * 0.5;
                         ink = (p1.ink + p2.ink) * 0.5;
@@ -478,27 +1039,23 @@
                     }
                 }
             }
-
-            /* ── Layer 4: Ink Splatters ── */
             var splatters = ring.data.splatters;
             for (i = 0; i < splatters.length; i++) {
                 var sp = splatters[i];
                 var sa = sp.angle + rot;
-                var sx = cx + Math.cos(sa) * (sp.r + breath);
-                var sy = cy + Math.sin(sa) * (sp.r + breath);
+                var sx = cX + Math.cos(sa) * (sp.r + breath);
+                var sy = cY + Math.sin(sa) * (sp.r + breath);
                 ctx.beginPath();
                 ctx.arc(sx, sy, Math.max(0.1, sp.size), 0, Math.PI * 2);
                 ctx.fillStyle = 'rgba(' + ri + ',' + gi + ',' + bi + ',' + sp.alpha.toFixed(4) + ')';
                 ctx.fill();
             }
-
-            /* ── Layer 5: Ink Drips (gravity ↓) ── */
             var drips = ring.data.drips;
             for (i = 0; i < drips.length; i++) {
                 var dr = drips[i];
                 var da = dr.angle + rot;
-                var dx = cx + Math.cos(da) * (dr.r + breath);
-                var dy = cy + Math.sin(da) * (dr.r + breath);
+                var dx = cX + Math.cos(da) * (dr.r + breath);
+                var dy = cY + Math.sin(da) * (dr.r + breath);
                 var grad = ctx.createLinearGradient(dx, dy, dx, dy + dr.length);
                 grad.addColorStop(0, 'rgba(' + ri + ',' + gi + ',' + bi + ',' + dr.alpha.toFixed(4) + ')');
                 grad.addColorStop(1, 'rgba(' + ri + ',' + gi + ',' + bi + ',0)');
@@ -506,13 +1063,11 @@
                 ctx.strokeStyle = grad;
                 ctx.lineWidth = Math.max(0.1, dr.width); ctx.lineCap = 'round'; ctx.stroke();
             }
-
-            /* ── Layer 6: Ink Dab at Brush Entry ── */
             if (ring.hasWash && pts.length > 3) {
                 var dp = pts[3];
                 var dabA = dp.angle + rot;
-                var dabX = cx + Math.cos(dabA) * (dp.r + breath);
-                var dabY = cy + Math.sin(dabA) * (dp.r + breath);
+                var dabX = cX + Math.cos(dabA) * (dp.r + breath);
+                var dabY = cY + Math.sin(dabA) * (dp.r + breath);
                 var dabR = dp.w * 1.3;
                 var dabAl = ba * 0.09 * dp.ink * dp.load;
                 ctx.beginPath();
@@ -522,11 +1077,8 @@
             }
         }
 
-        /* ── Main Render Loop ───────────────────── */
         function render() {
             var time = Date.now();
-
-            /* Interpolate stroke color */
             cR += (tR - cR) * 0.025;
             cG += (tG - cG) * 0.025;
             cB += (tB - cB) * 0.025;
@@ -534,39 +1086,197 @@
             tR = isDark ? 200 : 68;
             tG = isDark ? 196 : 68;
             tB = isDark ? 190 : 68;
-
-            var size = getCanvasSize();
-            ctx.clearRect(0, 0, size, size);
-
+            ctx.clearRect(0, 0, cW, cH);
             for (var i = 0; i < rings.length; i++) {
                 paintRing(rings[i], time);
                 if (!reducedMotion) rings[i].rot += rings[i].speed;
             }
-
             animId = requestAnimationFrame(render);
         }
 
-        /* ── Resize ─────────────────────────────── */
         function resize() {
             if (animId) cancelAnimationFrame(animId);
-            var size = getCanvasSize();
-            var dpr  = Math.min(window.devicePixelRatio || 1, 2);
-            canvas.width  = size * dpr;
-            canvas.height = size * dpr;
-            canvas.style.width  = size + 'px';
-            canvas.style.height = size + 'px';
+            var dims = getCanvasDims();
+            cW = dims.width; cH = dims.height;
+            isMobile = cW !== cH;
+            if (isMobile) { cX = cW * 0.54; cY = cH * 0.50; }
+            else { cX = cW * 0.5; cY = cH * 0.5; }
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = cW * dpr; canvas.height = cH * dpr;
+            canvas.style.width = cW + 'px'; canvas.style.height = cH + 'px';
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            buildAll();
-            render();
+            buildAll(); render();
         }
 
         var rt;
-        window.addEventListener('resize', function () {
-            clearTimeout(rt);
-            rt = setTimeout(resize, 200);
+        window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 200); });
+        resize();
+
+
+        /* ══════════════════════════════════════════ */
+        /* SCROLL REVEAL (Intersection Observer)     */
+        /* ══════════════════════════════════════════ */
+        var srElements = document.querySelectorAll('.sr, .line-reveal');
+        var srObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    srObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        srElements.forEach(function (el) { srObserver.observe(el); });
+
+
+        /* ══════════════════════════════════════════ */
+        /* STAT COUNTERS                             */
+        /* ══════════════════════════════════════════ */
+        var statEls = document.querySelectorAll('.stat-num');
+        var statObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    var el = entry.target;
+                    var target = parseInt(el.getAttribute('data-target'), 10);
+                    var duration = 2000;
+                    var start = null;
+                    function step(timestamp) {
+                        if (!start) start = timestamp;
+                        var progress = Math.min((timestamp - start) / duration, 1);
+                        var eased = 1 - Math.pow(1 - progress, 3);
+                        el.textContent = Math.round(eased * target);
+                        if (progress < 1) requestAnimationFrame(step);
+                        else el.textContent = target;
+                    }
+                    requestAnimationFrame(step);
+                    statObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        statEls.forEach(function (el) { statObserver.observe(el); });
+
+
+        /* ══════════════════════════════════════════ */
+        /* TESTIMONIALS CAROUSEL                     */
+        /* ══════════════════════════════════════════ */
+        var testimonials = [
+            {
+                quote: "MervCode didn't just design our website — they gave us a language. Every pixel carries intention. The result outperformed our previous site by 340% in conversion.",
+                name: "Camille Renard",
+                role: "Chief Digital Officer, Aesop"
+            },
+            {
+                quote: "Working with MervCode felt less like hiring a studio and more like finding a creative partner who understood our soul. They made the invisible, visible.",
+                name: "Takeshi Murakami",
+                role: "Creative Director, Loewe"
+            },
+            {
+                quote: "They have an extraordinary ability to distill complexity into something that feels simple and inevitable. Our customers constantly comment on how the site makes them feel.",
+                name: "Émile Fabre",
+                role: "Head of Brand, Le Labo"
+            }
+        ];
+
+        var currentTestimonial = 0;
+        var container = document.getElementById('testimonial-container');
+        var dotsContainer = document.getElementById('testimonial-dots');
+
+        /* Build dots */
+        testimonials.forEach(function (_, i) {
+            var dot = document.createElement('button');
+            dot.className = 'w-2 h-2 rounded-full transition-all duration-500 ease-out ' +
+                (i === 0 ? 'bg-ink/30 dark:bg-warm/30 w-6' : 'bg-ink/[0.08] dark:bg-warm/[0.08]');
+            dot.setAttribute('aria-label', 'Go to testimonial ' + (i + 1));
+            dot.addEventListener('click', function () { goToTestimonial(i); });
+            dotsContainer.appendChild(dot);
         });
 
-        resize();
+        function renderTestimonial(index, animate) {
+            var t = testimonials[index];
+            container.innerHTML =
+                '<div class="testimonial-slide" style="' + (animate ? 'opacity:0;transform:translateY(12px)' : 'opacity:1;transform:translateY(0)') + '">' +
+                    '<blockquote class="font-serif font-light text-[clamp(1.25rem,2.8vw,2rem)] leading-[1.35] tracking-[-0.02em] text-charcoal/70 dark:text-wgray/70">' +
+                        t.quote +
+                    '</blockquote>' +
+                    '<div class="mt-8">' +
+                        '<span class="font-sans text-[13px] font-medium tracking-[-0.01em] block">' + t.name + '</span>' +
+                        '<span class="font-sans text-[11.5px] text-charcoal/35 dark:text-wgray/35 mt-0.5 block">' + t.role + '</span>' +
+                    '</div>' +
+                '</div>';
+            if (animate) {
+                requestAnimationFrame(function () {
+                    var slide = container.querySelector('.testimonial-slide');
+                    if (slide) { slide.style.opacity = '1'; slide.style.transform = 'translateY(0)'; }
+                });
+            }
+            /* Update dots */
+            var dots = dotsContainer.children;
+            for (var i = 0; i < dots.length; i++) {
+                if (i === index) {
+                    dots[i].className = 'w-6 h-2 rounded-full transition-all duration-500 ease-out bg-ink/30 dark:bg-warm/30';
+                } else {
+                    dots[i].className = 'w-2 h-2 rounded-full transition-all duration-500 ease-out bg-ink/[0.08] dark:bg-warm/[0.08]';
+                }
+            }
+        }
+
+        function goToTestimonial(index) {
+            if (index === currentTestimonial) return;
+            currentTestimonial = index;
+            renderTestimonial(index, true);
+        }
+
+        renderTestimonial(0, false);
+
+        /* Auto-advance */
+        var testInterval = setInterval(function () {
+            goToTestimonial((currentTestimonial + 1) % testimonials.length);
+        }, 6000);
+
+        container.addEventListener('mouseenter', function () { clearInterval(testInterval); });
+        container.addEventListener('mouseleave', function () {
+            testInterval = setInterval(function () {
+                goToTestimonial((currentTestimonial + 1) % testimonials.length);
+            }, 6000);
+        });
+
+
+        /* ══════════════════════════════════════════ */
+        /* CONTACT FORM                              */
+        /* ══════════════════════════════════════════ */
+        window.handleSubmit = function (e) {
+            e.preventDefault();
+            var btn = document.getElementById('submit-btn');
+            btn.querySelector('span:first-child').textContent = 'Sending...';
+            btn.style.pointerEvents = 'none';
+            setTimeout(function () {
+                btn.querySelector('span:first-child').textContent = 'Send Inquiry';
+                btn.style.pointerEvents = '';
+                e.target.reset();
+                var toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(function () { toast.classList.remove('show'); }, 3500);
+            }, 1200);
+        };
+
+
+        /* ══════════════════════════════════════════ */
+        /* HEADER SCROLL STATE                       */
+        /* ══════════════════════════════════════════ */
+        var header = document.querySelector('header');
+        var lastScroll = 0;
+        window.addEventListener('scroll', function () {
+            var st = window.pageYOffset || document.documentElement.scrollTop;
+            if (st > 100) {
+                header.style.opacity = st > lastScroll && st > 300 ? '0' : '1';
+                header.style.transform = st > lastScroll && st > 300 ? 'translateY(-8px)' : 'translateY(0)';
+            } else {
+                header.style.opacity = '1';
+                header.style.transform = 'translateY(0)';
+            }
+            header.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+            lastScroll = st;
+        }, { passive: true });
+
     })();
     </script>
 </body>
